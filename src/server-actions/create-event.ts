@@ -23,5 +23,5 @@ export async function createEvent(data: TEvent): Promise<CreateEventState> {
 
   revalidatePath("/admin", "layout");
 
-  return { success: true, message: "Create event successfull" };
+  return { success: true, message: "Event created successfully" };
 }
