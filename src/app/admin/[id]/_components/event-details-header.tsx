@@ -3,6 +3,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Spinner } from "@/components/ui/spinner";
 import { Switch } from "@/components/ui/switch";
+import { DeleteEventBtn } from "./delete-event-btn";
 
 import { toggleActive } from "@/server-actions/toggle-active";
 import { Tables } from "@/types/supabase";
@@ -52,7 +53,7 @@ export const EventDetailsHeader = ({ event }: { event: Tables<"events"> }) => {
           onClick={handleClick}
           disabled={loading}
         />
-        {/* <DeleteEventBtn /> */}
+        <DeleteEventBtn id={event.id} />
       </div>
     </header>
   );
