@@ -1,9 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-
-import { eventSchema, TEvent } from "@/schemas/event.schema";
 import { createClient } from "@/lib/supabase/server";
+import { eventSchema, TEvent } from "@/schemas/event.schema";
 
 export type CreateEventState = {
   success: boolean;
