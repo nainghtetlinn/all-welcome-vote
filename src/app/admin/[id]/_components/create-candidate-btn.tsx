@@ -184,21 +184,19 @@ export const CreateCandidateBtn = ({
         </form>
 
         <DialogFooter>
-          <Field orientation="horizontal">
-            <Button
-              type="submit"
-              form="create-candidate-form"
-              disabled={loading}
-            >
-              Save {loading && <Spinner />}
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() => setOpen(false)}
-            >
-              Cancel
-            </Button>
-          </Field>
+          <Button
+            variant="secondary"
+            onClick={() => setOpen(false)}
+          >
+            Cancel
+          </Button>
+          <Button
+            type="submit"
+            form="create-candidate-form"
+            disabled={loading}
+          >
+            Save {loading && <Spinner />}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
