@@ -1,3 +1,4 @@
+import CandidatesCarousel from "./_components/candidates-carousel";
 import { CreateCandidateBtn } from "./_components/create-candidate-btn";
 import { EventDetailsHeader } from "./_components/event-details-header";
 
@@ -38,6 +39,14 @@ const EventDetailsPage = async ({
         <CreateCandidateBtn
           categories={categoryResults.data}
           eventId={eventResult.data.id}
+        />
+      </section>
+
+      <section className="space-y-2">
+        <h4 className="font-bold text-lg">Candidates</h4>
+        <CandidatesCarousel
+          categories={categoryResults.data}
+          candidates={candidateResults.data}
         />
       </section>
     </div>
