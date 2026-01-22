@@ -42,7 +42,9 @@ export async function updateSession(request: NextRequest) {
   const user = data?.claims;
   const isAnonymous = user?.is_anonymous;
 
-  if (!user && !isAnonymous && request.nextUrl.pathname.startsWith("/admin")) {
+  console.log(isAnonymous);
+
+  if ((!user || isAnonymous) && request.nextUrl.pathname.startsWith("/admin")) {
     // no user, potentially respond by redirecting the user to the login page
     const url = request.nextUrl.clone();
     url.pathname = "/login";
