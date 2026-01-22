@@ -42,10 +42,12 @@ export const createCandidate = async (
   if (candidateResult.error)
     return { success: false, message: candidateResult.error.message };
 
+  const splitted = data.photo.name.split(".");
+
   const photoResult = await supabase.storage
     .from("profile_pictures")
     .upload(
-      `${eventResult.data.name}/${data.name}_${candidateResult.data.id}`,
+      `${eventResult.data.name.replace(" ", "_")}/${data.name.replace(" ", "_")}_${candidateResult.data.id}.${splitted[splitted.length - 1]}`,
       data.photo,
     );
 
