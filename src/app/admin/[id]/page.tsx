@@ -1,6 +1,8 @@
+import { CreateCandidateBtn } from "./_components/create-candidate-btn";
+import { EventDetailsHeader } from "./_components/event-details-header";
+
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
-import { EventDetailsHeader } from "./_components/event-details-header";
 
 const EventDetailsPage = async ({
   params,
@@ -22,11 +24,22 @@ const EventDetailsPage = async ({
     .select()
     .eq("event_id", eventResult.data!.id);
 
-  if (eventResult.error || candidateResults.error) redirect("/error");
+  const categoryResults = await supabase.from("categories").select();
+
+  if (eventResult.error || candidateResults.error || categoryResults.error)
+    redirect("/error");
 
   return (
     <div className="p-4 space-y-8">
       <EventDetailsHeader event={eventResult.data} />
+
+      <section className="space-y-2">
+        <h4 className="font-bold text-lg">Create Candidate</h4>
+        <CreateCandidateBtn
+          categories={categoryResults.data}
+          eventId={eventResult.data.id}
+        />
+      </section>
     </div>
   );
 };
