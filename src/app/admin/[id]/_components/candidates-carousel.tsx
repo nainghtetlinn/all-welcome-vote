@@ -1,3 +1,5 @@
+"use client";
+
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -68,7 +70,7 @@ const CandidateItem = ({
       </CardContent>
       <CardHeader className="select-none">
         <CardTitle>
-          {candidate.name} <Badge>{category.name.toUpperCase()}</Badge>
+          {candidate.name} <Badge>{category?.name.toUpperCase()}</Badge>
         </CardTitle>
         <CardDescription>{candidate.roll_no}</CardDescription>
       </CardHeader>
